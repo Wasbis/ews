@@ -1,0 +1,16 @@
+services:
+  ews_db:
+    image: postgis/postgis:16-3.4
+    container_name: ews_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ews
+      POSTGRES_PASSWORD: ews_dev_password
+      POSTGRES_DB: ews_mockup
+    ports:
+      - "5433:5432"
+    volumes:
+      - ews_pgdata:/var/lib/postgresql/data
+
+volumes:
+  ews_pgdata:

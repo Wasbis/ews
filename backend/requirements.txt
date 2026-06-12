@@ -1,0 +1,21 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+geoalchemy2
+psycopg[binary]
+alembic
+pydantic
+pydantic-settings
+python-dotenv
+shapely
+boto3
+opencv-python-headless
+numpy
+earthengine-api
+
+# Optional, for real (non-synthetic) data ingestion - install when wiring up
+# real Himawari (satpy) source:
+# satpy
+# rasterio
+# geopandas
+# netCDF4
