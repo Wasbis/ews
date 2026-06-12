@@ -66,6 +66,7 @@ export default function AlertFeedClient({
   }
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     reload();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [siteId, type, level, status]);
