@@ -8,9 +8,44 @@ services:
       POSTGRES_PASSWORD: ews_dev_password
       POSTGRES_DB: ews_mockup
     ports:
-      - "55432:5432"
+      - "5433:5432"
     volumes:
       - ews_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ews -d ews_mockup"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build: ./backend
+    container_name: ews_backend
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql+psycopg://ews:ews_dev_password@db:5432/ews_mockup
+      CDSE_USERNAME: ${CDSE_USERNAME:-}
+      CDSE_PASSWORD: ${CDSE_PASSWORD:-}
+      GEE_SERVICE_ACCOUNT_JSON: ${GEE_SERVICE_ACCOUNT_JSON:-}
+      GEE_PROJECT_ID: ${GEE_PROJECT_ID:-}
+      USE_SYNTHETIC_TROPOMI: ${USE_SYNTHETIC_TROPOMI:-true}
+      USE_SYNTHETIC_HIMAWARI: ${USE_SYNTHETIC_HIMAWARI:-true}
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL:-http://localhost:8000}
+    container_name: ews_frontend
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
 
 volumes:
   ews_pgdata:
