@@ -35,6 +35,8 @@ def _synthetic_observations(site: Site, start: datetime, end: datetime, anomaly_
         is_last_day = (end - day).days == 0
         # ~60% of days have decent coverage (cloud cover knocks out the rest)
         cloud_factor = rng.random()
+        if is_last_day:
+            cloud_factor = 1.0  # force clear sky on last day so anomaly detection always has valid pixels
         for lat, lon in points:
             qa = round(min(1.0, max(0.0, rng.gauss(0.75, 0.2) - (0.5 if cloud_factor < 0.35 else 0))), 2)
             value = rng.gauss(SYNTHETIC_BASELINE_PPB, SYNTHETIC_NOISE_STD)

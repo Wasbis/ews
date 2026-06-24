@@ -1,4 +1,5 @@
 fastapi
+apscheduler
 uvicorn[standard]
 sqlalchemy
 geoalchemy2
